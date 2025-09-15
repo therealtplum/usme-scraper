@@ -1,0 +1,25 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usme-analyzer"
+version = "0.1.0"
+description = "US Mineral Exchange crawler + valuation / yield analyzer"
+authors = [{ name = "Your Name", email = "contact@example.com" }]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "requests>=2.31.0",
+  "beautifulsoup4>=4.12.3",
+  "lxml>=5.2.2",
+  "pandas>=2.2.2"
+]
+
+[project.scripts]
+usme-analyze = "usme_analyzer.analyze:cli_main"
+
+[tool.setuptools]
+packages = ["usme_analyzer"]
+include-package-data = true
